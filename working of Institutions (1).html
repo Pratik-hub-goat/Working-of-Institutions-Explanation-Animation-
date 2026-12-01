@@ -1,0 +1,913 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Working of Institutions | Study Extraordinary</title>
+
+<style>
+:root {
+  --bg:#071426;
+  --panel:#10233d;
+  --panel2:#162d4b;
+  --gold:#f5c76b;
+  --cyan:#67d9e8;
+  --white:#f5f8ff;
+  --muted:#a9bbd0;
+  --green:#79e0ae;
+  --red:#ff8585;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 15% 10%,#17395c 0,transparent 42%),
+    radial-gradient(ellipse at 90% 85%,#142c4a 0,transparent 40%),
+    var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
+}
+button,select{font:inherit}
+button{cursor:pointer}
+.app{
+  width:min(1120px,100%);
+  margin:auto;
+  padding:20px 18px 30px;
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.brand-mark{
+  width:46px;height:46px;
+  display:grid;place-items:center;
+  border:1px solid #f5c76b88;
+  border-radius:14px;
+  background:linear-gradient(145deg,#f5c76b33,#67d9e822);
+  color:var(--gold);
+  font-size:25px;
+}
+.brand-name{font-weight:800;letter-spacing:.5px}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.chapter-tag{
+  border:1px solid #67d9e855;
+  color:var(--cyan);
+  padding:9px 13px;
+  border-radius:30px;
+  font-size:12px;
+  letter-spacing:1px;
+}
+.hero{text-align:center;margin:22px 0 20px}
+.eyebrow{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+h1{
+  font-size:clamp(28px,5vw,48px);
+  line-height:1.12;
+  margin:12px 0 8px;
+  letter-spacing:-1.2px;
+}
+.hero p{color:var(--muted);margin:0;font-size:14px}
+.progress-wrap{
+  height:5px;
+  background:#ffffff16;
+  border-radius:10px;
+  overflow:hidden;
+  margin:22px 0 8px;
+}
+.progress-bar{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--cyan),var(--gold));
+  border-radius:10px;
+  transition:width .6s ease;
+}
+.progress-label{
+  display:flex;justify-content:space-between;
+  color:var(--muted);font-size:11px;
+}
+.stage{
+  position:relative;
+  min-height:390px;
+  margin-top:18px;
+  padding:clamp(20px,4vw,42px);
+  border:1px solid #8bb8d52b;
+  border-radius:24px;
+  overflow:hidden;
+  background:
+    linear-gradient(135deg,#142b47ee,#09192cee),
+    var(--panel);
+  box-shadow:0 24px 70px #0005;
+}
+.stage::before,.stage::after{
+  content:"";
+  position:absolute;
+  width:220px;height:220px;
+  border:1px solid #67d9e818;
+  border-radius:50%;
+  pointer-events:none;
+}
+.stage::before{top:-130px;right:-70px}
+.stage::after{bottom:-160px;left:-70px}
+.scene-content{
+  position:relative;z-index:2;
+  animation:sceneEnter .75s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes sceneEnter{
+  from{opacity:0;transform:translateY(20px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.scene-kicker{
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.scene-title{
+  font-size:clamp(24px,4vw,37px);
+  margin:10px 0;
+}
+.scene-subtitle{
+  color:var(--muted);
+  max-width:680px;
+  line-height:1.6;
+  font-size:14px;
+}
+.visual{
+  min-height:190px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin:24px 0 15px;
+}
+.visual-card{
+  min-width:125px;
+  padding:18px 16px;
+  text-align:center;
+  border:1px solid #ffffff25;
+  border-radius:17px;
+  background:linear-gradient(145deg,#ffffff12,#ffffff05);
+  box-shadow:0 10px 25px #0002;
+  animation:float 3.5s ease-in-out infinite;
+}
+.visual-card:nth-child(2){animation-delay:.35s}
+.visual-card:nth-child(3){animation-delay:.7s}
+.visual-icon{font-size:36px;margin-bottom:9px}
+.visual-label{font-size:12px;font-weight:700}
+.visual-small{font-size:10px;color:var(--muted);margin-top:5px}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-9px)}
+}
+.connector{
+  color:var(--gold);
+  font-size:25px;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:.45;transform:scale(.9)}
+  50%{opacity:1;transform:scale(1.15)}
+}
+.info-strip{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:15px 17px;
+  background:#67d9e811;
+  border:1px solid #67d9e833;
+  border-radius:14px;
+  line-height:1.6;
+  font-size:13px;
+  color:#e8f6ff;
+}
+.info-dot{
+  width:9px;height:9px;flex:none;
+  margin-top:5px;border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 12px var(--gold);
+}
+.narration-panel{
+  margin-top:18px;
+  padding:18px;
+  border-radius:18px;
+  border:1px solid #f5c76b40;
+  background:linear-gradient(110deg,#f5c76b12,#67d9e80b);
+}
+.narration-head{
+  display:flex;justify-content:space-between;
+  gap:12px;align-items:center;flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.narration-title{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:1.5px;
+  font-weight:800;
+}
+.voice-status{font-size:11px;color:var(--muted)}
+.narration-text{
+  font-size:14px;
+  line-height:1.8;
+  color:#f0f5ff;
+  min-height:58px;
+}
+.controls{
+  display:flex;align-items:center;
+  justify-content:center;gap:10px;
+  flex-wrap:wrap;margin:18px 0;
+}
+.control-btn{
+  border:1px solid #ffffff2a;
+  border-radius:12px;
+  color:var(--white);
+  background:#ffffff0d;
+  padding:12px 17px;
+  font-size:13px;
+  transition:.2s;
+}
+.control-btn:hover{
+  border-color:var(--cyan);
+  background:#67d9e81c;
+  transform:translateY(-2px);
+}
+.control-btn.primary{
+  color:#071426;
+  font-weight:800;
+  border:0;
+  background:linear-gradient(110deg,var(--gold),#ffe4a5);
+  min-width:145px;
+}
+.control-btn:disabled{opacity:.35;cursor:not-allowed}
+.language-row{
+  display:flex;align-items:center;
+  justify-content:center;gap:10px;
+  flex-wrap:wrap;margin:14px 0;
+  color:var(--muted);font-size:12px;
+}
+.language-row select{
+  color:var(--white);
+  background:#142b47;
+  border:1px solid #ffffff35;
+  padding:10px 13px;
+  border-radius:10px;
+  outline:none;
+}
+.language-row option{background:#10233d}
+.scene-dots{
+  display:flex;justify-content:center;
+  gap:8px;flex-wrap:wrap;margin:20px 0;
+}
+.scene-dot{
+  width:9px;height:9px;border-radius:20px;
+  border:0;background:#ffffff30;
+  transition:.3s;padding:0;
+}
+.scene-dot.active{
+  width:28px;background:var(--gold);
+}
+.footer{
+  text-align:center;
+  border-top:1px solid #ffffff18;
+  padding-top:18px;
+  margin-top:24px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+  letter-spacing:.5px;
+}
+@media(max-width:600px){
+  .app{padding:15px 12px 25px}
+  .stage{min-height:360px;padding:21px 16px}
+  .visual{gap:8px}
+  .visual-card{min-width:100px;padding:14px 10px}
+  .connector{font-size:18px}
+  .control-btn{padding:11px 13px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">⚖</div>
+      <div>
+        <div class="brand-name">STUDY EXTRAORDINARY</div>
+        <div class="brand-sub">Visual Learning Experience</div>
+      </div>
+    </div>
+    <div class="chapter-tag">CLASS 9 • CIVICS</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Democracy • Governance • Constitution</div>
+    <h1>Working of Institutions</h1>
+    <p>Discover how decisions are made and democracy works in India.</p>
+  </section>
+
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div class="progress-label">
+    <span id="progressText">Scene 1 of 7</span>
+    <span id="progressPercent">14%</span>
+  </div>
+</div>
+
+
+<div class="app">
+  <main>
+    <section class="stage">
+      <div class="scene-content" id="sceneContent">
+        <div class="scene-kicker">SCENE 01</div>
+        <h2 class="scene-title">The Story Begins</h2>
+        <p class="scene-subtitle">How does a democratic decision become a government action?</p>
+        <div class="visual">
+          <div class="visual-card">
+            <div class="visual-icon">🏛️</div>
+            <div class="visual-label">Institutions</div>
+          </div>
+          <div class="connector">→</div>
+          <div class="visual-card">
+            <div class="visual-icon">📜</div>
+            <div class="visual-label">Decisions</div>
+          </div>
+          <div class="connector">→</div>
+          <div class="visual-card">
+            <div class="visual-icon">🇮🇳</div>
+            <div class="visual-label">Democracy</div>
+          </div>
+        </div>
+        <div class="info-strip">
+          <span class="info-dot"></span>
+          <span>Let's explore how important institutions work together in India's democracy.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="narration-panel">
+      <div class="narration-head">
+        <div class="narration-title">✦ LIVE NARRATOR</div>
+        <div class="voice-status" id="voiceStatus">Ready to begin</div>
+      </div>
+      <div class="narration-text" id="narrationText" aria-live="polite">
+        Welcome! Choose your preferred language and press Start Animation.
+      </div>
+    </section>
+
+    <div class="language-row">
+      <label for="languageSelect">Narration language:</label>
+      <select id="languageSelect">
+        <option value="en">English</option>
+        <option value="bn">বাংলা (Bengali)</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+      </select>
+    </div>
+
+    <div class="controls">
+      <button class="control-btn" id="prevBtn">← Previous</button>
+      <button class="control-btn primary" id="startBtn">▶ Start Animation</button>
+      <button class="control-btn" id="pauseBtn">Ⅱ Pause</button>
+      <button class="control-btn" id="nextBtn">Next →</button>
+    </div>
+
+    <div class="scene-dots" id="sceneDots"></div>
+  </main>
+
+  <footer class="footer">
+    Animation By Pratik Roy<br>
+    Study Extraordinary
+  </footer>
+</div>
+
+<script>
+const scenes = [
+{
+ title:"The Mandal Commission",
+ kicker:"SCENE 01 • A HISTORIC DECISION",
+ subtitle:"A recommendation that led to a major national debate.",
+ visual:`
+  <div class="visual-card">
+   <div class="visual-icon">📋</div>
+   <div class="visual-label">Mandal Commission</div>
+   <div class="visual-small">1979</div>
+  </div>
+  <div class="connector">→</div>
+  <div class="visual-card">
+   <div class="visual-icon">📊</div>
+   <div class="visual-label">27% Reservation</div>
+   <div class="visual-small">Recommendation</div>
+  </div>
+  <div class="connector">→</div>
+  <div class="visual-card">
+   <div class="visual-icon">🏛️</div>
+   <div class="visual-label">Government Decision</div>
+   <div class="visual-small">1990</div>
+  </div>`,
+ fact:"The Second Backward Classes Commission was appointed in 1979 under B.P. Mandal. Its recommendation included 27 per cent reservation in central government jobs for socially and educationally backward classes.",
+ en:"Let's begin with a major event. In 1979, the government appointed the Second Backward Classes Commission under B. P. Mandal. It studied the conditions of socially and educationally backward classes. One important recommendation was to reserve 27 per cent of central government jobs for these groups. In 1990, the government decided to implement this recommendation. This decision became an important example of how government institutions make decisions.",
+ bn:"চলো একটি গুরুত্বপূর্ণ ঘটনা দিয়ে শুরু করি। ১৯৭৯ সালে সরকার বি. পি. মণ্ডলের নেতৃত্বে দ্বিতীয় অনগ্রসর শ্রেণি কমিশন গঠন করে। কমিশন সামাজিক ও শিক্ষাগতভাবে পিছিয়ে থাকা শ্রেণিগুলির অবস্থা পরীক্ষা করে। তাদের একটি গুরুত্বপূর্ণ সুপারিশ ছিল কেন্দ্রীয় সরকারি চাকরিতে এই শ্রেণিগুলির জন্য ২৭ শতাংশ সংরক্ষণ। ১৯৯০ সালে সরকার এই সুপারিশ কার্যকর করার সিদ্ধান্ত নেয়। এই ঘটনা দেখায় যে সরকারি প্রতিষ্ঠান কীভাবে সিদ্ধান্ত গ্রহণ করে।",
+ hi:"आइए एक महत्वपूर्ण घटना से शुरुआत करते हैं। 1979 में सरकार ने बी. पी. मंडल की अध्यक्षता में दूसरा पिछड़ा वर्ग आयोग बनाया। आयोग ने सामाजिक और शैक्षिक रूप से पिछड़े वर्गों की स्थिति का अध्ययन किया। इसकी एक प्रमुख सिफारिश थी कि केंद्रीय सरकारी नौकरियों में इन वर्गों के लिए 27 प्रतिशत आरक्षण हो। 1990 में सरकार ने इस सिफारिश को लागू करने का फैसला किया। यह घटना दिखाती है कि सरकारी संस्थाएँ निर्णय कैसे लेती हैं।"
+},
+{
+ title:"Why Do We Need Institutions?",
+ kicker:"SCENE 02 • THE SYSTEM OF DEMOCRACY",
+ subtitle:"A democratic country needs rules, responsibilities and organised decision-making.",
+ visual:`
+  <div class="visual-card">
+   <div class="visual-icon">🗳️</div>
+   <div class="visual-label">People</div>
+   <div class="visual-small">Choose representatives</div>
+  </div>
+  <div class="connector">→</div>
+  <div class="visual-card">
+   <div class="visual-icon">🏛️</div>
+   <div class="visual-label">Institutions</div>
+   <div class="visual-small">Make decisions</div>
+  </div>
+  <div class="connector">→</div>
+  <div class="visual-card">
+   <div class="visual-icon">🤝</div>
+   <div class="visual-label">Public Welfare</div>
+   <div class="visual-small">Implement decisions</div>
+  </div>`,
+ fact:"Institutions help a government take decisions, implement them and settle disputes. They also distribute responsibilities and prevent the concentration of power.",
+ en:"Imagine a country where every important decision depends on just one person. That could create confusion and misuse of power. Democratic institutions solve this problem. Different institutions have different responsibilities. Some make laws, some implement policies, and others settle disputes. Their work may take time because decisions involve discussion and procedures. But these rules help make government decisions more responsible and democratic.",
+ bn:"ভাবো, একটি দেশের সব গুরুত্বপূর্ণ সিদ্ধান্ত যদি একজন মানুষই নেন, তাহলে কী হতে পারে? এতে বিশৃঙ্খলা ও ক্ষমতার অপব্যবহার হতে পারে। গণতান্ত্রিক প্রতিষ্ঠান এই সমস্যা কমায়। বিভিন্ন প্রতিষ্ঠানের আলাদা দায়িত্ব থাকে। কেউ আইন তৈরি করে, কেউ নীতি কার্যকর করে, আবার কেউ বিরোধের নিষ্পত্তি করে। আলোচনা ও নিয়মের কারণে সময় লাগতে পারে, কিন্তু এই পদ্ধতি সরকারকে আরও দায়িত্বশীল ও গণতান্ত্রিক করে।",
+ hi:"सोचिए, अगर किसी देश के सभी महत्वपूर्ण फैसले केवल एक व्यक्ति ले, तो क्या हो सकता है? इससे अव्यवस्था और सत्ता का गलत इस्तेमाल हो सकता है। लोकतांत्रिक संस्थाएँ इस समस्या को कम करती हैं। अलग-अलग संस्थाओं की अलग जिम्मेदारियाँ होती हैं। कुछ कानून बनाती हैं, कुछ नीतियों को लागू करती हैं और कुछ विवादों का समाधान करती हैं। चर्चा और नियमों के कारण समय लग सकता है, लेकिन इससे सरकार अधिक जवाबदेह और लोकतांत्रिक बनती है।"
+},
+{
+ title:"Parliament: The Voice of the People",
+ kicker:"SCENE 03 • THE LEGISLATURE",
+ subtitle:"Elected representatives discuss laws, policies and the work of the government.",
+ visual:`
+  <div class="visual-card">
+   <div class="visual-icon">🏛️</div>
+   <div class="visual-label">Lok Sabha</div>
+   <div class="visual-small">House of the People</div>
+  </div>
+  <div class="connector">⇄</div>
+  <div class="visual-card">
+   <div class="visual-icon">🏛️</div>
+   <div class="visual-label">Rajya Sabha</div>
+   <div class="visual-small">Council of States</div>
+  </div>
+  <div class="connector">→</div>
+  <div class="visual-card">
+   <div class="visual-icon">📜</div>
+   <div class="visual-label">Laws</div>
+   <div class="visual-small">Debate and approval</div>
+  </div>`,
+ fact:"The Indian Parliament consists of the President and two Houses: the Lok Sabha and the Rajya Sabha. It makes laws, controls the government and discusses national issues.",
+ en:"Now let's enter Parliament, the central law-making institution of India. Parliament has two Houses: the Lok Sabha and the Rajya Sabha. The Lok Sabha represents the people directly through elected members. The Rajya Sabha represents the states and union territories. Parliament makes laws, controls public spending, discusses important issues and keeps a check on the government. The Council of Ministers is collectively responsible to the Lok Sabha.",
+ bn:"এবার চলি ভারতের কেন্দ্রীয় আইন প্রণয়নকারী প্রতিষ্ঠান সংসদে। সংসদের দুটি কক্ষ রয়েছে—লোকসভা ও রাজ্যসভা। লোকসভার সদস্যরা জনগণের দ্বারা সরাসরি নির্বাচিত হন। রাজ্যসভা রাজ্য ও কেন্দ্রশাসিত অঞ্চলগুলির প্রতিনিধিত্ব করে। সংসদ আইন তৈরি করে, সরকারি ব্যয় অনুমোদন করে, গুরুত্বপূর্ণ বিষয় নিয়ে আলোচনা করে এবং সরকারের কাজের উপর নজর রাখে। মন্ত্রিপরিষদ লোকসভার কাছে সম্মিলিতভাবে দায়বদ্ধ।",
+ hi:"अब चलते हैं भारत की केंद्रीय कानून बनाने वाली संस्था, संसद की ओर। संसद के दो सदन हैं—लोकसभा और राज्यसभा। लोकसभा के सदस्य जनता द्वारा सीधे चुने जाते हैं। राज्यसभा राज्यों और केंद्र शासित प्रदेशों का प्रतिनिधित्व करती है। संसद कानून बनाती है, सरकारी खर्च को मंजूरी देती है, महत्वपूर्ण मुद्दों पर चर्चा करती है और सरकार के काम पर नजर रखती है। मंत्रिपरिषद लोकसभा के प्रति सामूहिक रूप से जिम्मेदार होती है।"
+},
+{
+ title:"The Political Executive",
+ kicker:"SCENE 04 • WHO RUNS THE GOVERNMENT?",
+ subtitle:"Elected leaders guide policies while civil servants help carry them out.",
+ visual:`
+  <div class="visual-card">
+   <div class="visual-icon">🗳️</div>
+   <div class="visual-label">Political Executive</div>
+   <div class="visual-small">Elected leaders</div>
+  </div>
+  <div class="connector">⇄</div>
+  <div class="visual-card">
+   <div class="visual-icon">📁</div>
+   <div class="visual-label">Permanent Executive</div>
+   <div class="visual-small">Civil servants</div>
+  </div>`,
+ fact:"The political executive consists of elected or politically appointed leaders. The permanent executive consists mainly of civil servants who remain in office even when governments change.",
+ en:"The executive is responsible for implementing laws and running the administration. There are two important parts. The political executive includes leaders such as ministers. They are responsible for policy decisions and are answerable to the people through the democratic system. The permanent executive includes civil servants. They provide expert advice and help implement decisions. Political leaders have the final authority because they are elected or politically accountable.",
+ bn:"আইন কার্যকর করা এবং প্রশাসন পরিচালনা করা হলো নির্বাহী বিভাগের কাজ। এর দুটি গুরুত্বপূর্ণ অংশ রয়েছে। রাজনৈতিক নির্বাহী বিভাগে মন্ত্রীদের মতো নেতারা থাকেন। তাঁরা নীতি সংক্রান্ত সিদ্ধান্ত নেন এবং গণতান্ত্রিক ব্যবস্থায় জনগণের কাছে দায়বদ্ধ থাকেন। স্থায়ী নির্বাহী বিভাগে সরকারি কর্মচারীরা থাকেন। তাঁরা বিশেষজ্ঞ পরামর্শ দেন এবং সিদ্ধান্ত কার্যকর করতে সাহায্য করেন। রাজনৈতিক নেতাদের চূড়ান্ত কর্তৃত্ব থাকে, কারণ তাঁরা নির্বাচিত বা রাজনৈতিকভাবে দায়বদ্ধ।",
+ hi:"कानून लागू करना और प्रशासन चलाना कार्यपालिका का काम है। इसके दो महत्वपूर्ण हिस्से हैं। राजनीतिक कार्यपालिका में मंत्रियों जैसे नेता शामिल होते हैं। वे नीतिगत फैसले लेते हैं और लोकतांत्रिक व्यवस्था के माध्यम से जनता के प्रति जवाबदेह होते हैं। स्थायी कार्यपालिका में सरकारी अधिकारी शामिल होते हैं। वे विशेषज्ञ सलाह देते हैं और फैसलों को लागू करने में मदद करते हैं। राजनीतिक नेताओं के पास अंतिम अधिकार होता है क्योंकि वे चुने जाते हैं या राजनीतिक रूप से जवाबदेह होते हैं।"
+},
+{
+ title:"The Prime Minister and the Cabinet",
+ kicker:"SCENE 05 • LEADERSHIP AND DECISION-MAKING",
+ subtitle:"The Prime Minister leads the Council of Ministers and coordinates government work.",
+ visual:`
+  <div class="visual-card">
+   <div class="visual-icon">👤</div>
+   <div class="visual-label">Prime Minister</div>
+   <div class="visual-small">Leads the government</div>
+  </div>
+  <div class="connector">→</div>
+  <div class="visual-card">
+   <div class="visual-icon">👥</div>
+   <div class="visual-label">Cabinet</div>
+   <div class="visual-small">Key ministers</div>
+  </div>
+  <div class="connector">→</div>
+  <div class="visual-card">
+   <div class="visual-icon">⚙️</div>
+   <div class="visual-label">Government</div>
+   <div class="visual-small">Coordinates action</div>
+  </div>`,
+ fact:"The Prime Minister is the head of the government. The Cabinet is the inner group of senior ministers that takes major policy decisions.",
+ en:"The Prime Minister is the head of the government and the most important leader in the political executive. The Prime Minister selects ministers, distributes departments and coordinates their work. The Council of Ministers includes ministers with different ranks and responsibilities. The Cabinet is its smaller and most important decision-making group. Together, they guide government policy and administration. The Council of Ministers remains collectively responsible to the Lok Sabha.",
+ bn:"প্রধানমন্ত্রী হলেন সরকারের প্রধান এবং রাজনৈতিক নির্বাহী বিভাগের সবচেয়ে গুরুত্বপূর্ণ নেতা। প্রধানমন্ত্রী মন্ত্রী নির্বাচন করেন, তাঁদের মধ্যে দপ্তর বণ্টন করেন এবং তাঁদের কাজের সমন্বয় করেন। মন্ত্রিপরিষদে বিভিন্ন পদ ও দায়িত্বের মন্ত্রীরা থাকেন। ক্যাবিনেট হলো মন্ত্রিপরিষদের ছোট এবং সবচেয়ে গুরুত্বপূর্ণ সিদ্ধান্ত গ্রহণকারী দল। তারা একসঙ্গে সরকারি নীতি ও প্রশাসন পরিচালনা করে। মন্ত্রিপরিষদ লোকসভার কাছে সম্মিলিতভাবে দায়বদ্ধ থাকে।",
+ hi:"प्रधानमंत्री सरकार का प्रमुख और राजनीतिक कार्यपालिका का सबसे महत्वपूर्ण नेता होता है। प्रधानमंत्री मंत्रियों का चयन करता है, उन्हें विभाग सौंपता है और उनके काम में तालमेल बनाता है। मंत्रिपरिषद में अलग-अलग पदों और जिम्मेदारियों वाले मंत्री होते हैं। मंत्रिमंडल इसका छोटा और सबसे महत्वपूर्ण निर्णय लेने वाला समूह है। ये मिलकर सरकारी नीतियों और प्रशासन का मार्गदर्शन करते हैं। मंत्रिपरिषद लोकसभा के प्रति सामूहिक रूप से जिम्मेदार रहती है।"
+},
+{
+ title:"The President of India",
+ kicker:"SCENE 06 • THE HEAD OF THE STATE",
+ subtitle:"The President is the constitutional head of the Indian State.",
+ visual:`
+  <div class="visual-card">
+   <div class="visual-icon">🇮🇳</div>
+   <div class="visual-label">President</div>
+   <div class="visual-small">Head of the State</div>
+  </div>
+  <div class="connector">→</div>
+  <div class="visual-card">
+   <div class="visual-icon">📜</div>
+   <div class="visual-label">Constitution</div>
+   <div class="visual-small">Guides official powers</div>
+  </div>
+  <div class="connector">→</div>
+  <div class="visual-card">
+   <div class="visual-icon">🤝</div>
+   <div class="visual-label">Council of Ministers</div>
+   <div class="visual-small">Advises the President</div>
+  </div>`,
+ fact:"The President is the formal head of the State. In the parliamentary system, the President generally exercises powers on the aid and advice of the Council of Ministers headed by the Prime Minister.",
+ en:"India has a parliamentary system, so the President is the head of the State, while the Prime Minister is the head of the government. The President appoints the Prime Minister and, on the Prime Minister's advice, appoints other ministers. The President generally acts according to the aid and advice of the Council of Ministers. This is why the President is described as the nominal or constitutional executive, while the Council of Ministers exercises the real executive authority.",
+ bn:"ভারতে সংসদীয় শাসনব্যবস্থা রয়েছে। তাই রাষ্ট্রপতি হলেন রাষ্ট্রের প্রধান, আর প্রধানমন্ত্রী হলেন সরকারের প্রধান। রাষ্ট্রপতি প্রধানমন্ত্রীকে নিয়োগ করেন এবং প্রধানমন্ত্রীর পরামর্শে অন্যান্য মন্ত্রীদের নিয়োগ করেন। রাষ্ট্রপতি সাধারণত মন্ত্রিপরিষদের সাহায্য ও পরামর্শ অনুযায়ী কাজ করেন। এই কারণেই রাষ্ট্রপতিকে নামমাত্র বা সাংবিধানিক নির্বাহী বলা হয়, আর মন্ত্রিপরিষদ প্রকৃত নির্বাহী ক্ষমতা প্রয়োগ করে।",
+ hi:"भारत में संसदीय शासन प्रणाली है। इसलिए राष्ट्रपति राज्य का प्रमुख होता है, जबकि प्रधानमंत्री सरकार का प्रमुख होता है। राष्ट्रपति प्रधानमंत्री की नियुक्ति करता है और प्रधानमंत्री की सलाह पर अन्य मंत्रियों को नियुक्त करता है। राष्ट्रपति सामान्यतः मंत्रिपरिषद की सहायता और सलाह के अनुसार काम करता है। इसी कारण राष्ट्रपति को नाममात्र या संवैधानिक कार्यपालिका कहा जाता है, जबकि मंत्रिपरिषद वास्तविक कार्यकारी अधिकारों का प्रयोग करती है।"
+},
+{
+ title:"The Independent Judiciary",
+ kicker:"SCENE 07 • JUSTICE AND THE CONSTITUTION",
+ subtitle:"Courts protect rights, interpret the Constitution and resolve disputes.",
+ visual:`
+  <div class="visual-card">
+   <div class="visual-icon">🏛️</div>
+   <div class="visual-label">Supreme Court</div>
+   <div class="visual-small">Highest court</div>
+  </div>
+  <div class="connector">↓</div>
+  <div class="visual-card">
+   <div class="visual-icon">⚖️</div>
+   <div class="visual-label">High Courts</div>
+   <div class="visual-small">State level</div>
+  </div>
+  <div class="connector">↓</div>
+  <div class="visual-card">
+   <div class="visual-icon">🏢</div>
+   <div class="visual-label">District Courts</div>
+   <div class="visual-small">Local level</div>
+  </div>`,
+ fact:"India has an integrated and independent judiciary. Courts can interpret the Constitution, protect Fundamental Rights and review laws and executive actions.",
+ en:"Our final institution is the judiciary. India has an integrated judicial system, with the Supreme Court at the top, followed by High Courts and subordinate courts. An independent judiciary means courts can work without improper pressure from the legislature or executive. Courts protect Fundamental Rights, settle disputes and interpret the Constitution. Through judicial review, they can declare unconstitutional laws or government actions invalid. Public Interest Litigation also helps people seek justice on issues affecting the public.",
+ bn:"আমাদের শেষ প্রতিষ্ঠান হলো বিচার বিভাগ। ভারতে একটি সমন্বিত বিচারব্যবস্থা রয়েছে। এর শীর্ষে সুপ্রিম কোর্ট, তার নিচে হাইকোর্ট এবং অধস্তন আদালত রয়েছে। স্বাধীন বিচার বিভাগ বলতে বোঝায়, আদালত আইনসভা বা নির্বাহী বিভাগের অন্যায় চাপ ছাড়া কাজ করতে পারে। আদালত মৌলিক অধিকার রক্ষা করে, বিরোধের নিষ্পত্তি করে এবং সংবিধানের ব্যাখ্যা দেয়। বিচার বিভাগীয় পর্যালোচনার মাধ্যমে অসাংবিধানিক আইন বা সরকারি পদক্ষেপকে অবৈধ ঘোষণা করা যায়। জনস্বার্থ মামলা সাধারণ মানুষের জনস্বার্থের বিষয়েও ন্যায়বিচার পাওয়ার সুযোগ তৈরি করে।",
+ hi:"हमारी अंतिम संस्था है न्यायपालिका। भारत में एक एकीकृत न्यायिक व्यवस्था है। सबसे ऊपर सर्वोच्च न्यायालय, उसके बाद उच्च न्यायालय और अधीनस्थ अदालतें हैं। स्वतंत्र न्यायपालिका का अर्थ है कि अदालतें विधायिका या कार्यपालिका के अनुचित दबाव के बिना काम कर सकती हैं। अदालतें मौलिक अधिकारों की रक्षा करती हैं, विवाद सुलझाती हैं और संविधान की व्याख्या करती हैं। न्यायिक समीक्षा के माध्यम से वे असंवैधानिक कानूनों या सरकारी कार्यों को अमान्य घोषित कर सकती हैं। जनहित याचिका से लोगों को सार्वजनिक महत्व के मुद्दों पर न्याय पाने में मदद मिलती है।"
+}
+];
+
+
+const sceneContent = document.getElementById("sceneContent");
+const narrationText = document.getElementById("narrationText");
+const voiceStatus = document.getElementById("voiceStatus");
+const languageSelect = document.getElementById("languageSelect");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+const progressPercent = document.getElementById("progressPercent");
+const sceneDots = document.getElementById("sceneDots");
+
+const startBtn = document.getElementById("startBtn");
+const pauseBtn = document.getElementById("pauseBtn");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+let currentScene = 0;
+let isPlaying = false;
+let isPaused = false;
+let hasStarted = false;
+let speechToken = 0;
+let availableVoices = [];
+let fallbackTimer = null;
+
+const languageSettings = {
+  en: { code: "en-IN", name: "English" },
+  bn: { code: "bn-IN", name: "Bengali" },
+  hi: { code: "hi-IN", name: "Hindi" }
+};
+
+function getNarration(scene) {
+  return scene[languageSelect.value] || scene.en;
+}
+
+function updateProgress() {
+  const number = currentScene + 1;
+  const percent = Math.round(number / scenes.length * 100);
+
+  progressBar.style.width = percent + "%";
+  progressText.textContent = "Scene " + number + " of " + scenes.length;
+  progressPercent.textContent = percent + "%";
+
+  prevBtn.disabled = currentScene === 0;
+  nextBtn.disabled = currentScene === scenes.length - 1;
+}
+
+function buildDots() {
+  sceneDots.innerHTML = "";
+
+  scenes.forEach((scene, index) => {
+    const dot = document.createElement("button");
+    dot.className = "scene-dot" + (index === currentScene ? " active" : "");
+    dot.title = "Scene " + (index + 1);
+
+    dot.addEventListener("click", () => goToScene(index));
+    sceneDots.appendChild(dot);
+  });
+}
+
+function renderScene() {
+  const scene = scenes[currentScene];
+
+  sceneContent.innerHTML = `
+    <div class="scene-kicker">${scene.kicker}</div>
+    <h2 class="scene-title">${scene.title}</h2>
+    <p class="scene-subtitle">${scene.subtitle}</p>
+    <div class="visual">${scene.visual}</div>
+    <div class="info-strip">
+      <span class="info-dot"></span>
+      <span>${scene.fact}</span>
+    </div>
+  `;
+
+  narrationText.textContent = getNarration(scene);
+
+  sceneContent.style.animation = "none";
+  void sceneContent.offsetWidth;
+  sceneContent.style.animation =
+    "sceneEnter .75s cubic-bezier(.2,.8,.2,1)";
+
+  updateProgress();
+  buildDots();
+}
+
+function loadVoices() {
+  if (!("speechSynthesis" in window)) return;
+  availableVoices = window.speechSynthesis.getVoices();
+}
+
+function chooseVoice(language) {
+  const prefix = languageSettings[language].code
+    .split("-")[0].toLowerCase();
+
+  const matches = availableVoices.filter(voice =>
+    voice.lang.toLowerCase().startsWith(prefix)
+  );
+
+  return matches.find(voice =>
+    voice.lang.toLowerCase() ===
+    languageSettings[language].code.toLowerCase()
+  ) || matches[0] || null;
+}
+
+function clearFallback() {
+  if (fallbackTimer !== null) {
+    clearTimeout(fallbackTimer);
+    fallbackTimer = null;
+  }
+}
+
+function stopSpeech() {
+  speechToken++;
+  clearFallback();
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function advanceScene(token) {
+  if (token !== speechToken || !isPlaying || isPaused) return;
+
+  clearFallback();
+
+  if (currentScene < scenes.length - 1) {
+    currentScene++;
+    renderScene();
+
+    setTimeout(() => {
+      if (token === speechToken && isPlaying && !isPaused) {
+        speakCurrentScene();
+      }
+    }, 650);
+  } else {
+    isPlaying = false;
+    isPaused = false;
+
+    startBtn.textContent = "↻ Replay Animation";
+    pauseBtn.textContent = "Ⅱ Pause";
+    voiceStatus.textContent = "Journey completed";
+  }
+}
+
+function speakCurrentScene() {
+  if (!isPlaying || isPaused) return;
+
+  stopSpeech();
+  const token = speechToken;
+
+  const text = getNarration(scenes[currentScene]);
+  narrationText.textContent = text;
+
+  // Timed fallback keeps scenes progressing even if
+  // the browser does not provide a working speech voice.
+  const estimatedDuration = Math.max(
+    12000,
+    Math.min(55000, text.split(/\s+/).length * 330)
+  );
+
+  fallbackTimer = setTimeout(() => {
+    advanceScene(token);
+  }, estimatedDuration);
+
+  if (!("speechSynthesis" in window)) {
+    voiceStatus.textContent = "Text mode • Automatic scene progression";
+    return;
+  }
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  const language = languageSelect.value;
+
+  utterance.lang = languageSettings[language].code;
+  utterance.rate = 0.92;
+  utterance.pitch = 1;
+  utterance.volume = 1;
+
+  const voice = chooseVoice(language);
+  if (voice) utterance.voice = voice;
+
+  utterance.onstart = () => {
+    if (token === speechToken) {
+      voiceStatus.textContent =
+        "Narrating • " + languageSettings[language].name;
+    }
+  };
+
+  utterance.onend = () => {
+    advanceScene(token);
+  };
+
+  utterance.onerror = (event) => {
+    if (token !== speechToken) return;
+
+    if (event.error !== "canceled" &&
+        event.error !== "interrupted") {
+      voiceStatus.textContent =
+        "Text mode • Automatic scene progression";
+    }
+    // The fallback timer will advance the scene.
+  };
+
+  try {
+    window.speechSynthesis.speak(utterance);
+  } catch (error) {
+    voiceStatus.textContent = "Text mode • Automatic progression";
+  }
+}
+
+function startAnimation() {
+  if (isPlaying && !isPaused) return;
+
+  if (currentScene === scenes.length - 1 &&
+      !isPlaying && hasStarted) {
+    currentScene = 0;
+    renderScene();
+  }
+
+  hasStarted = true;
+  isPlaying = true;
+  isPaused = false;
+
+  startBtn.textContent = "▶ Playing";
+  pauseBtn.textContent = "Ⅱ Pause";
+
+  speakCurrentScene();
+}
+
+function pauseAnimation() {
+  if (!hasStarted) return;
+
+  if (isPaused) {
+    isPaused = false;
+    isPlaying = true;
+
+    pauseBtn.textContent = "Ⅱ Pause";
+    startBtn.textContent = "▶ Playing";
+
+    if ("speechSynthesis" in window &&
+        window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    } else {
+      speakCurrentScene();
+    }
+
+    return;
+  }
+
+  isPaused = true;
+  isPlaying = false;
+
+  clearFallback();
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.pause();
+  }
+
+  pauseBtn.textContent = "▶ Resume";
+  startBtn.textContent = "▶ Paused";
+  voiceStatus.textContent = "Paused";
+}
+
+function goToScene(index) {
+  if (index < 0 || index >= scenes.length) return;
+
+  stopSpeech();
+  currentScene = index;
+  renderScene();
+
+  if (hasStarted && isPlaying && !isPaused) {
+    speakCurrentScene();
+  } else {
+    voiceStatus.textContent = "Scene ready";
+  }
+}
+
+function changeLanguage() {
+  narrationText.textContent = getNarration(scenes[currentScene]);
+
+  if (hasStarted && isPlaying && !isPaused) {
+    speakCurrentScene();
+  } else {
+    voiceStatus.textContent = "Language changed";
+  }
+}
+
+
+startBtn.addEventListener("click", startAnimation);
+pauseBtn.addEventListener("click", pauseAnimation);
+
+prevBtn.addEventListener("click", () => {
+  if (currentScene > 0) {
+    goToScene(currentScene - 1);
+  }
+});
+
+nextBtn.addEventListener("click", () => {
+  if (currentScene < scenes.length - 1) {
+    goToScene(currentScene + 1);
+  }
+});
+
+languageSelect.addEventListener("change", changeLanguage);
+
+// Load browser voices.
+if ("speechSynthesis" in window) {
+  loadVoices();
+
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+// Initialise the animation.
+renderScene();
+narrationText.textContent = getNarration(scenes[0]);
+
+voiceStatus.textContent = "Ready to begin";
+
+// Clean up when leaving the page.
+window.addEventListener("beforeunload", () => {
+  clearFallback();
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+});
+
+</script>
+</body>
+</html>
+
+
